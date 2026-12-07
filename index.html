@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="description" content="Portfólio profissional de Richard Von Knoblauch, Líder Técnico de Logística com 16 anos de experiência.">
+    <title>Richard Von Knoblauch | Logística</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0F172A;
+            --card: #1E293B;
+            --accent: #00D4FF;
+            --green: #0FE0A0;
+            --yellow: #FFD166;
+            --text: #e8f1f8;
+            --muted: #a7b7c8;
+            --line: rgba(139, 179, 199, .16);
+            --nav-height: 100px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 22px); }
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            background-image: linear-gradient(rgba(99, 164, 191, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 164, 191, .035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+        .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+        .site-header {
+            position: fixed;
+            z-index: 20;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(15, 23, 42, .94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+        }
+        .header-inner { min-height: var(--nav-height); display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; text-decoration: none; font-size: .82rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+        .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(0, 212, 255, .55); color: var(--accent); font-size: .73rem; }
+        .nav { display: flex; align-items: center; gap: 22px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; scrollbar-color: #3b586b transparent; }
+        .nav a { flex: 0 0 auto; color: var(--muted); font-size: .75rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+        .nav a:hover { color: var(--accent); }
+        main { overflow: hidden; }
+        section { padding: 78px 0; }
+        .hero { position: relative; padding: calc(var(--nav-height) + 74px) 0 80px; }
+        .hero::before { content: ""; position: absolute; width: 520px; height: 520px; top: 80px; right: -260px; background: radial-gradient(circle, rgba(0, 212, 255, .12), transparent 68%); pointer-events: none; }
+        .hero-grid { position: relative; display: grid; gap: 48px; align-items: center; }
+        .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { max-width: 700px; margin-bottom: 17px; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.055em; }
+        h1 span { display: block; color: var(--accent); text-shadow: 0 0 35px rgba(0, 212, 255, .25); }
+        .hero-role { margin-bottom: 25px; color: #d3e2ec; font-size: clamp(1.05rem, 2.4vw, 1.35rem); }
+        .badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(0, 212, 255, .28); border-radius: 4px; background: rgba(0, 212, 255, .07); color: var(--accent); font-size: .8rem; font-weight: 700; }
+        .badge::before, .status-dot { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(15, 224, 160, .6); }
+        .hero-copy { max-width: 520px; margin: 25px 0 30px; color: var(--muted); }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; padding: 0 19px; border: 1px solid var(--accent); border-radius: 4px; color: var(--bg); background: var(--accent); font-size: .82rem; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+        .button:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(0, 212, 255, .2); }
+        .button.secondary { background: transparent; color: var(--accent); }
+        .hero-panel { position: relative; padding: 24px; border: 1px solid rgba(0, 212, 255, .2); background: linear-gradient(145deg, rgba(30, 41, 59, .95), rgba(15, 23, 42, .95)); box-shadow: 0 20px 70px rgba(0, 0, 0, .18); }
+        .panel-top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .panel-top span:last-child { color: var(--green); }
+        .panel-visual { position: relative; display: grid; min-height: 205px; place-items: center; overflow: hidden; }
+        .panel-visual::before, .panel-visual::after { content: ""; position: absolute; width: 200px; height: 200px; border: 1px solid rgba(0, 212, 255, .12); transform: rotate(45deg); }
+        .panel-visual::after { width: 140px; height: 140px; border-color: rgba(0, 212, 255, .25); }
+        .panel-monogram { position: relative; z-index: 1; color: var(--accent); font-size: 3.5rem; font-weight: 700; letter-spacing: -.08em; text-shadow: 0 0 25px rgba(0, 212, 255, .35); }
+        .panel-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+        .panel-bottom strong { display: block; color: var(--text); font-size: 1.3rem; line-height: 1.2; }
+        .panel-bottom small { color: var(--muted); font-size: .7rem; }
+        .section-head { margin-bottom: 35px; }
+        .section-head .eyebrow { margin-bottom: 10px; }
+        h2 { margin-bottom: 10px; color: var(--accent); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.04em; text-shadow: 0 0 28px rgba(0, 212, 255, .18); }
+        .section-intro { max-width: 650px; margin-bottom: 0; color: var(--muted); }
+        .divider { border-top: 1px solid var(--line); }
+        .about-grid, .skills-grid, .projects-grid, .education-grid, .contact-grid { display: grid; gap: 16px; }
+        .about-copy p { color: var(--muted); }
+        .about-copy strong { color: var(--text); }
+        .career-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 25px 0 0; color: #d4e4ed; font-size: .78rem; font-weight: 600; }
+        .career-path .arrow { color: var(--accent); }
+        .quote { margin: 0; padding: 26px; border: 1px solid rgba(0, 212, 255, .17); border-left: 3px solid var(--accent); background: var(--card); }
+        .quote-mark { display: block; height: 35px; color: var(--accent); font-size: 3.5rem; line-height: 1; }
+        .quote p { margin: 10px 0 17px; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+        .quote footer { color: var(--muted); font-size: .77rem; }
+        .card { position: relative; padding: 25px; border: 1px solid rgba(139, 179, 199, .15); border-radius: 5px; background: var(--card); transition: border-color .2s, box-shadow .2s, transform .2s; }
+        .card:hover { transform: translateY(-3px); border-color: rgba(0, 212, 255, .5); box-shadow: 0 0 25px rgba(0, 212, 255, .09); }
+        .card-index { display: inline-block; margin-bottom: 20px; color: var(--accent); font-size: .73rem; font-weight: 700; letter-spacing: .1em; }
+        .card h3 { margin-bottom: 14px; font-size: 1.13rem; line-height: 1.35; }
+        .card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+        .skill-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .skill-list li { position: relative; padding-left: 17px; color: var(--muted); font-size: .86rem; }
+        .skill-list li::before { content: ""; position: absolute; top: .7em; left: 0; width: 5px; height: 5px; background: var(--green); }
+        .timeline { position: relative; display: grid; gap: 0; margin-left: 5px; padding-left: 26px; border-left: 1px solid rgba(0, 212, 255, .3); }
+        .timeline-item { position: relative; padding: 0 0 28px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before { content: ""; position: absolute; top: 7px; left: -32px; width: 11px; height: 11px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); }
+        .timeline-item:last-child::before { background: var(--accent); box-shadow: 0 0 14px rgba(0, 212, 255, .6); }
+        .timeline-item h3 { margin-bottom: 3px; font-size: 1rem; }
+        .timeline-item p { margin-bottom: 0; color: var(--muted); font-size: .84rem; }
+        .timeline-item .period { color: var(--accent); }
+        .project-type { display: inline-block; margin-bottom: 16px; color: var(--green); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .education-card { display: flex; align-items: flex-start; gap: 15px; }
+        .education-card .symbol { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgba(0, 212, 255, .3); color: var(--accent); font-size: 1rem; }
+        .education-card h3 { margin: 1px 0 5px; font-size: .95rem; }
+        .education-card p { font-size: .8rem; }
+        .status { color: var(--yellow); }
+        .contact-section { padding-bottom: 90px; }
+        .contact-card { display: block; min-width: 0; text-decoration: none; }
+        .contact-card .label { display: block; margin-bottom: 8px; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .contact-card .value { display: block; overflow-wrap: anywhere; color: var(--text); font-size: .88rem; }
+        .footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+        .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+        .footer span:last-child { color: var(--accent); }
+        @media (min-width: 600px) {
+            .container { width: min(1120px, calc(100% - 64px)); }
+            .skills-grid, .projects-grid, .education-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 900px) {
+            :root { --nav-height: 76px; }
+            .header-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 25px; }
+            .brand { align-self: center; }
+            .nav { gap: 21px; overflow: visible; padding: 0; }
+            .hero { padding-top: calc(var(--nav-height) + 105px); padding-bottom: 110px; }
+            .hero-grid { grid-template-columns: 1.3fr .7fr; gap: 75px; }
+            section { padding: 100px 0; }
+            .about-grid { grid-template-columns: 1.15fr .85fr; gap: 65px; align-items: start; }
+            .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .education-grid, .contact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="Richard Von Knoblauch — início"><span class="brand-mark" aria-hidden="true">RVK</span> RICHARD VON KNOBLAUCH</a>
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#experiencia">Experiência</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#formacao">Formação</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div>
+                    <p class="eyebrow">Logística &amp; processos</p>
+                    <h1>Richard <span>Von Knoblauch.</span></h1>
+                    <p class="hero-role">Líder Técnico de Logística</p>
+                    <span class="badge">16 anos de experiência</span>
+                    <p class="hero-copy">Experiência em operações logísticas, gestão de equipe, inventário e processos no setor de autopeças.</p>
+                    <div class="actions">
+                        <a class="button" href="#contato">Entre em contato <span aria-hidden="true">↗</span></a>
+                        <a class="button secondary" href="#experiencia">Conheça minha trajetória <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+                <div class="hero-panel" aria-label="Resumo profissional">
+                    <div class="panel-top"><span>Perfil profissional</span><span>Logística</span></div>
+                    <div class="panel-visual" aria-hidden="true"><span class="panel-monogram">RVK</span></div>
+                    <div class="panel-bottom">
+                        <div><strong>16 anos</strong><small>de trajetória na Phinia</small></div>
+                        <div><strong>~5 mil</strong><small>SKUs memorizados</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="divider">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">01 / Sobre mim</p>
+                    <h2>Experiência que conecta<br>pessoas e processos.</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p>Construí minha trajetória ao longo de <strong>16 anos na Phinia</strong>, no setor de autopeças. Desde 2025, atuo como Líder Técnico de Logística, após aproximadamente cinco anos como Líder de Logística.</p>
+                        <p>Coordeno uma equipe de aproximadamente cinco pessoas e atuo como backup do líder de operações e do coordenador durante suas férias. Sou responsável pelo inventário anual de um estoque de aproximadamente <strong>R$ 55 milhões</strong>, além de acompanhar inventários cíclicos e diários, a produção da área de embalagem e o tratamento de reclamações de clientes.</p>
+                        <p>Também sou aprovador de acesso ao módulo WM do SAP e atualizo diariamente os resultados de embalagem, inventário e recebimento. Participo de kaizen e de auditorias internas e externas, com contato com processos de ISO 9001 e SOX.</p>
+                        <p>Como diferencial, desenvolvi uma memória operacional de aproximadamente <strong>5 mil SKUs</strong>, aliada à rápida compreensão das demandas.</p>
+                        <div class="career-path" aria-label="Trajetória profissional">
+                            <span>Separador de Material</span><span class="arrow" aria-hidden="true">→</span>
+                            <span>Conferente</span><span class="arrow" aria-hidden="true">→</span>
+                            <span>Recebimento</span><span class="arrow" aria-hidden="true">→</span>
+                            <span>Líder de Logística</span><span class="arrow" aria-hidden="true">→</span>
+                            <span>Líder Técnico</span>
+                        </div>
+                    </div>
+                    <blockquote class="quote">
+                        <span class="quote-mark" aria-hidden="true">“</span>
+                        <p>Quando você for embora, vai deixar seu cérebro na empresa</p>
+                        <footer>— Gestor, em referência à memória operacional e à rápida compreensão das demandas</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades" class="divider">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">02 / Habilidades</p>
+                    <h2>Conhecimento em prática.</h2>
+                    <p class="section-intro">Uma atuação que reúne gestão, processos e ferramentas para apoiar a operação.</p>
+                </div>
+                <div class="skills-grid">
+                    <article class="card">
+                        <span class="card-index">01 / GESTÃO</span>
+                        <h3>Gestão &amp; Processos</h3>
+                        <ul class="skill-list">
+                            <li>Gestão de equipe (~5 pessoas)</li>
+                            <li>Inventário anual (R$ 55 mi) e cíclico</li>
+                            <li>Produção de embalagem</li>
+                            <li>Tratamento de reclamações de clientes</li>
+                            <li>Kaizen</li>
+                            <li>Auditorias internas e externas</li>
+                            <li>ISO 9001 e SOX</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <span class="card-index">02 / FERRAMENTAS</span>
+                        <h3>Sistemas &amp; Dados</h3>
+                        <ul class="skill-list">
+                            <li>Power BI avançado</li>
+                            <li>SAP MM</li>
+                            <li>SAP WM</li>
+                            <li>Excel avançado</li>
+                            <li>Pacote Office</li>
+                            <li>Ferramentas de IA para apoio ao desenvolvimento de soluções</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <span class="card-index">03 / PERFIL</span>
+                        <h3>Diferenciais</h3>
+                        <ul class="skill-list">
+                            <li>Memória operacional (~5 mil SKUs decorados)</li>
+                            <li>Rápida compreensão das demandas</li>
+                            <li>Atuação como backup de liderança</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="divider">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">03 / Experiência</p>
+                    <h2>Uma trajetória na logística.</h2>
+                    <p class="section-intro">16 anos de casa na Phinia, no setor de autopeças.</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item"><h3>Separador de Material</h3><p>Phinia</p></div>
+                    <div class="timeline-item"><h3>Conferente</h3><p>Phinia</p></div>
+                    <div class="timeline-item"><h3>Recebimento</h3><p>Phinia</p></div>
+                    <div class="timeline-item"><h3>Líder de Logística</h3><p>Phinia · aproximadamente 5 anos</p></div>
+                    <div class="timeline-item"><h3>Líder Técnico de Logística</h3><p>Phinia · <span class="period">2025 – atual</span></p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos" class="divider">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">04 / Projetos</p>
+                    <h2>Ideias aplicadas à prática.</h2>
+                    <p class="section-intro">Projetos e soluções de apoio relacionados a processos, dados e desenvolvimento.</p>
+                </div>
+                <div class="projects-grid">
+                    <article class="card"><span class="project-type">Automação / Logística</span><h3>Sistema de Picking PHINIA</h3><p>Automação da impressão do formulário de picking, com impressão automática, reimpressão com histórico e exportação em PDF.</p></article>
+                    <article class="card"><span class="project-type">Dados / Power BI</span><h3>Dashboard IFA's</h3><p>Acompanhamento de resultados de embalagem, inventário e recebimento em Power BI.</p></article>
+                    <article class="card"><span class="project-type">Ferramentas / Apoio</span><h3>Automações com IA</h3><p>Uso de ferramentas de IA em soluções de apoio.</p></article>
+                    <article class="card"><span class="project-type">Desenvolvimento / Formação</span><h3>Plataforma para a Prefeitura de Piracicaba</h3><p>Participação no desenvolvimento de uma plataforma no âmbito do curso Vem Ser Dev.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="formacao" class="divider">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">05 / Formação</p>
+                    <h2>Aprendizado contínuo.</h2>
+                </div>
+                <div class="education-grid">
+                    <article class="card education-card"><span class="symbol" aria-hidden="true">↗</span><div><h3>Superior em Logística</h3></div></article>
+                    <article class="card education-card"><span class="symbol" aria-hidden="true">↗</span><div><h3>Logística</h3><p>SENAI</p></div></article>
+                    <article class="card education-card"><span class="symbol" aria-hidden="true">↗</span><div><h3>Power BI</h3><p><span class="status">Curso em andamento</span></p></div></article>
+                    <article class="card education-card"><span class="symbol" aria-hidden="true">↗</span><div><h3>Vem Ser Dev</h3><p><span class="status">Curso em andamento</span></p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="divider contact-section">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">06 / Contato</p>
+                    <h2>Vamos conversar?</h2>
+                    <p class="section-intro">Entre em contato pelos canais abaixo.</p>
+                </div>
+                <div class="contact-grid">
+                    <a class="card contact-card" href="mailto:richardpirasp@hotmail.com"><span class="label">E-mail ↗</span><span class="value">richardpirasp@hotmail.com</span></a>
+                    <a class="card contact-card" href="https://wa.me/5519974124565" target="_blank" rel="noopener noreferrer"><span class="label">WhatsApp ↗</span><span class="value">+55 19 97412-4565</span></a>
+                    <a class="card contact-card" href="https://www.linkedin.com/in/richard-knoblauch-von-062b78b9" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn ↗</span><span class="value">linkedin.com/in/richard-knoblauch-von-062b78b9</span></a>
+                    <a class="card contact-card" href="https://github.com/richardpirasp-ship-it" target="_blank" rel="noopener noreferrer"><span class="label">GitHub ↗</span><span class="value">github.com/richardpirasp-ship-it</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container footer-inner"><span>Richard Von Knoblauch · Líder Técnico de Logística</span><span>Logística &amp; processos</span></div></footer>
+</body>
+</html>
